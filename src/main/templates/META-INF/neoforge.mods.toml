@@ -42,11 +42,13 @@ displayName="${mod_name}" #mandatory
 #credits="" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-#authors=""
+#authors="August"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Example mod description.
+Adds a few unique weapons to the game and overhauls existing ones!
+
+Made with love.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
