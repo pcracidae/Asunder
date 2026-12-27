@@ -1,9 +1,15 @@
 package com.pcracidae.asunder.item.weapon;
 
+import com.pcracidae.asunder.Asunder;
+
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public interface Sharpenable 
 {
+	
+	public static final int SHARPEN_COST = 12;
 	
 	default boolean isDull(ItemStack stack)
 	{
@@ -19,14 +25,25 @@ public interface Sharpenable
 		 * Durability too low?
 		 * Reject, reject, reject!
 		 */
+
+		int stackDurability = stack.getMaxDamage() - stack.getDamageValue();
 		
-		return true;
+		if (stackDurability >= SHARPEN_COST + 1)
+		{
+			return true;		
+		}
+		
+		return false;
 	}
 	
-	default void sharpen(ItemStack stack)
+	default void sharpen(ItemStack stack, Player player, EquipmentSlot slot)
 	{
-		// Should only be able to sharpen at a
-		// grindstone, or if using a whetstone
-		// in the player's offhand.
+		if (canSharpen(stack) && !player.isCreative())
+		{
+			stack.hurtAndBreak(
+					SHARPEN_COST, 
+					player, 
+					slot);
+		}
 	}
 }

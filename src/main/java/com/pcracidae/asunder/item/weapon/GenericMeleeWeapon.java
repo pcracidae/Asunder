@@ -54,7 +54,9 @@ public class GenericMeleeWeapon extends Item implements Sharpenable
 			                1.0F  // Pitch
 			            );
 					
-					player.getCooldowns().addCooldown(stack.getItem(),  10);
+					player.getCooldowns().addCooldown(stack.getItem(), 10);
+					
+					sharpen(stack, player, Player.getSlotForHand(context.getHand()));
 				}
 				
 				return InteractionResult.sidedSuccess(level.isClientSide());
