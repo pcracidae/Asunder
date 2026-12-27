@@ -3,7 +3,7 @@ package com.pcracidae.asunder;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
-import com.pcracidae.asunder.item.ModItems;
+import com.pcracidae.asunder.registries.ModItems;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;

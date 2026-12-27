@@ -1,4 +1,4 @@
-package com.pcracidae.asunder.item;
+package com.pcracidae.asunder.registries;
 
 import com.pcracidae.asunder.Asunder;
 
