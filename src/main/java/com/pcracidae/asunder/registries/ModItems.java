@@ -1,6 +1,7 @@
 package com.pcracidae.asunder.registries;
 
 import com.pcracidae.asunder.Asunder;
+import com.pcracidae.asunder.item.weapon.HalberdItem;
 
 import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.item.Item;
@@ -13,6 +14,9 @@ public class ModItems
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Asunder.MODID);
 	
 	public static final DeferredItem<Item> IRON_HALBERD = ITEMS.register("iron_halberd", 
+			() -> new HalberdItem(new Item.Properties()));
+	
+	public static final DeferredItem<Item> WHETSTONE = ITEMS.register("whetstone", 
 			() -> new Item(new Item.Properties()));
 	
 	public static void register(IEventBus eventBus)
