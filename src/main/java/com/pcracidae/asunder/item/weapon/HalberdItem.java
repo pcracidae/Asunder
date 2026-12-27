@@ -13,24 +13,6 @@ public class HalberdItem extends GenericMeleeWeapon
 		super(properties);
 	}
 	
-	@Override
-	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) 
-	{
-		if (!level.isClientSide() && entity instanceof Player player)
-		{
-			
-			
-			
-			
-			
-			
-			
-			
-			
-		}
-    }
-
-	
 	
 	
 
