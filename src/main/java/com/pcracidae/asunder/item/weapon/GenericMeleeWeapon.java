@@ -43,10 +43,10 @@ public class GenericMeleeWeapon extends Item implements Sharpenable
 					&& (canSharpen(stack) || player.isCreative())
 					&& !player.getCooldowns().isOnCooldown(stack.getItem()))
 			{
+				level.playSound(player, pos,SoundEvents.GRINDSTONE_USE,SoundSource.BLOCKS, 1.0F, 1.0F);
 				if (!level.isClientSide())
 				{
 					
-					level.playSound(null, pos,SoundEvents.GRINDSTONE_USE,SoundSource.BLOCKS, 1.0F, 1.0F);
 					player.getCooldowns().addCooldown(stack.getItem(), Sharpenable.SHARPEN_CD);
 					sharpen(stack, player, Player.getSlotForHand(context.getHand()));		
 					

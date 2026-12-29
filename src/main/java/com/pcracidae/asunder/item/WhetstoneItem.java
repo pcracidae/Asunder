@@ -33,9 +33,13 @@ public class WhetstoneItem extends Item
 					&& (weapon.canSharpen(mainHandStack) || player.isCreative())
 					&& !player.getCooldowns().isOnCooldown(mainHandStack.getItem())) // Same check as in GenericMeleeWeapon
 			{
+				level.playSound(player, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
+				
+				// TODO: special Whetstone sharpening sound
+				
 				if (!level.isClientSide())
 				{
-					level.playSound(player, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
+					
 					weapon.sharpen(mainHandStack, player, Player.getSlotForHand(InteractionHand.MAIN_HAND));
 					player.getCooldowns().addCooldown(mainHandStack.getItem(), Sharpenable.SHARPEN_CD);
 					
