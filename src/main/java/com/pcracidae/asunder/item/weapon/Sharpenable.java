@@ -9,7 +9,8 @@ import net.minecraft.world.item.ItemStack;
 public interface Sharpenable 
 {
 	
-	public static final int SHARPEN_COST = 12;
+	int SHARPEN_COST = 12;
+	int SHARPEN_CD	 = 10; // In ticks
 	
 	default boolean isDull(ItemStack stack)
 	{

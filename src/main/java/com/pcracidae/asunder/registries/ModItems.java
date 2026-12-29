@@ -1,6 +1,7 @@
 package com.pcracidae.asunder.registries;
 
 import com.pcracidae.asunder.Asunder;
+import com.pcracidae.asunder.item.WhetstoneItem;
 import com.pcracidae.asunder.item.weapon.HalberdItem;
 
 import net.neoforged.bus.api.IEventBus;
@@ -17,7 +18,7 @@ public class ModItems
 			() -> new HalberdItem(new Item.Properties().durability(500)));
 	
 	public static final DeferredItem<Item> WHETSTONE = ITEMS.register("whetstone", 
-			() -> new Item(new Item.Properties()));
+			() -> new WhetstoneItem(new Item.Properties()));
 	
 	public static void register(IEventBus eventBus)
 	{

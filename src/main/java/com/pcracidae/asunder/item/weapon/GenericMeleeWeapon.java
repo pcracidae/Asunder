@@ -1,11 +1,14 @@
 package com.pcracidae.asunder.item.weapon;
 
 import com.pcracidae.asunder.Asunder;
+import com.pcracidae.asunder.registries.ModItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -36,38 +39,47 @@ public class GenericMeleeWeapon extends Item implements Sharpenable
 		{
 			
 			if (state.is(Blocks.GRINDSTONE) 
-					&& canSharpen(stack) // Can we?
-					&& player.isSecondaryUseActive()
+					&& player.isSecondaryUseActive() // Sneaking?
+					&& (canSharpen(stack) || player.isCreative())
 					&& !player.getCooldowns().isOnCooldown(stack.getItem()))
 			{
 				if (!level.isClientSide())
 				{
-			
-					Asunder.LOGGER.info("Sharpening " + player.getScoreboardName() + "'s " + stack.getHoverName().getString());
 					
-					level.playSound(
-			                null,
-			                pos,
-			                SoundEvents.GRINDSTONE_USE,
-			                SoundSource.BLOCKS,
-			                1.0F, // Volume
-			                1.0F  // Pitch
-			            );
+					level.playSound(null, pos,SoundEvents.GRINDSTONE_USE,SoundSource.BLOCKS, 1.0F, 1.0F);
+					player.getCooldowns().addCooldown(stack.getItem(), Sharpenable.SHARPEN_CD);
+					sharpen(stack, player, Player.getSlotForHand(context.getHand()));		
 					
-					player.getCooldowns().addCooldown(stack.getItem(), 10);
-					
-					sharpen(stack, player, Player.getSlotForHand(context.getHand()));
 				}
 				
 				return InteractionResult.sidedSuccess(level.isClientSide());
 			}
-			
-	
 			
 		}
 		
 		return InteractionResult.PASS;
 		
 	}
+
+	@Override
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) {
+		
+		ItemStack offHandStack  = player.getOffhandItem();
+		ItemStack mainHandStack = player.getMainHandItem();
+		
+		if (usedHand == InteractionHand.MAIN_HAND)
+		{
+			
+			if (offHandStack.is(ModItems.WHETSTONE.get()))
+			{
+				return InteractionResultHolder.pass(mainHandStack);
+			}
+		}
+		
+		
+		return super.use(level, player, usedHand);
+	}
+	
+
 
 }
