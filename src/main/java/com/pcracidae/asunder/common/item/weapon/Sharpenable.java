@@ -1,4 +1,4 @@
-package com.pcracidae.asunder.item.weapon;
+package com.pcracidae.asunder.common.item.weapon;
 
 import com.pcracidae.asunder.Asunder;
 
@@ -23,7 +23,7 @@ public interface Sharpenable
 	
 	default boolean isDull(ItemStack stack)
 	{
-		// May be replaced later on.
+		// Sharpness checks go here
 		
 		return true;
 	}

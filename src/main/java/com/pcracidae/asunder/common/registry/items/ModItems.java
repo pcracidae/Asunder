@@ -1,8 +1,8 @@
-package com.pcracidae.asunder.registries;
+package com.pcracidae.asunder.common.registry.items;
 
 import com.pcracidae.asunder.Asunder;
-import com.pcracidae.asunder.item.WhetstoneItem;
-import com.pcracidae.asunder.item.weapon.HalberdItem;
+import com.pcracidae.asunder.common.item.WhetstoneItem;
+import com.pcracidae.asunder.common.item.weapon.HalberdItem;
 
 import net.neoforged.bus.api.IEventBus;
 import net.minecraft.world.item.Item;

@@ -1,7 +1,7 @@
-package com.pcracidae.asunder.item.weapon;
+package com.pcracidae.asunder.common.item.weapon;
 
 import com.pcracidae.asunder.Asunder;
-import com.pcracidae.asunder.registries.ModItems;
+import com.pcracidae.asunder.common.registry.items.ModItems;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;

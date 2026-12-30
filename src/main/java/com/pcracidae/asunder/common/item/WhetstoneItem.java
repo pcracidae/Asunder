@@ -1,7 +1,8 @@
-package com.pcracidae.asunder.item;
+package com.pcracidae.asunder.common.item;
 	
 import com.pcracidae.asunder.Asunder;
-import com.pcracidae.asunder.item.weapon.Sharpenable;
+import com.pcracidae.asunder.common.item.weapon.Sharpenable;
+
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;

@@ -1,4 +1,4 @@
-package com.pcracidae.asunder.item.weapon;
+package com.pcracidae.asunder.common.item.weapon;
 
 public class DaggerItem extends GenericMeleeWeapon 
 {

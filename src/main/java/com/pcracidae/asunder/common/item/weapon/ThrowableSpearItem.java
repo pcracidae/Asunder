@@ -1,4 +1,4 @@
-package com.pcracidae.asunder.item.weapon;
+package com.pcracidae.asunder.common.item.weapon;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Position;

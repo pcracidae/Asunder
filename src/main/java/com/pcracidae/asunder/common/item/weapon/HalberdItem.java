@@ -1,4 +1,4 @@
-package com.pcracidae.asunder.item.weapon;
+package com.pcracidae.asunder.common.item.weapon;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
