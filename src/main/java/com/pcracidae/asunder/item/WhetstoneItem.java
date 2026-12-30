@@ -9,48 +9,94 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 	
 public class WhetstoneItem extends Item
 {
 
-	public WhetstoneItem(Properties properties) {
+	public WhetstoneItem(Properties properties) 
+	{
 		super(properties);
-		// TODO Auto-generated constructor stub
+	}
+	
+	private boolean canSharpenUsingWhetstone(ItemStack stack, Player player)
+	{
+		return (stack.getItem() instanceof Sharpenable weapon
+				&& (weapon.canSharpen(stack) || player.isCreative())
+				&& !player.getCooldowns().isOnCooldown(stack.getItem())); // Similar check to #GeneralMeleeWeapon's
 	}
 
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand usedHand) 
 	{
-		ItemStack offHandStack  = player.getOffhandItem();
+		ItemStack whetstone  = player.getItemInHand(usedHand);
 		ItemStack mainHandStack = player.getMainHandItem();
 		
 		if (usedHand == InteractionHand.OFF_HAND)
 		{
 			
-			if (mainHandStack.getItem() instanceof Sharpenable weapon
-					&& (weapon.canSharpen(mainHandStack) || player.isCreative())
-					&& !player.getCooldowns().isOnCooldown(mainHandStack.getItem())) // Same check as in GenericMeleeWeapon
+			if (canSharpenUsingWhetstone(mainHandStack, player))
 			{
-				level.playSound(player, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
+				player.startUsingItem(usedHand);
+				return InteractionResultHolder.consume(whetstone);
 				
-				// TODO: special Whetstone sharpening sound
+			}
+		
+		}
+		
+		return InteractionResultHolder.pass(whetstone);
+		
+	}
+
+	@Override
+	public UseAnim getUseAnimation(ItemStack stack) 
+	{
+		return UseAnim.NONE;
+	}
+
+	@Override
+	public int getUseDuration(ItemStack stack, LivingEntity entity) 
+	{
+		return 40;
+	}
+
+	@Override
+	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) 
+	{
+		
+		if (livingEntity instanceof Player player)
+		{
+			
+			ItemStack mainHandStack = player.getMainHandItem();
+			
+			if (canSharpenUsingWhetstone(mainHandStack, player))
+			{		
+				
+				level.playSound(player, player.blockPosition(), SoundEvents.GRINDSTONE_USE, SoundSource.PLAYERS, 1.0F, 1.0F); // TODO: custom whetstone sharpening sound
 				
 				if (!level.isClientSide())
 				{
 					
-					weapon.sharpen(mainHandStack, player, Player.getSlotForHand(InteractionHand.MAIN_HAND));
+					((Sharpenable) mainHandStack.getItem()).sharpen(mainHandStack, player, EquipmentSlot.MAINHAND);
 					player.getCooldowns().addCooldown(mainHandStack.getItem(), Sharpenable.SHARPEN_CD);
 					
+					stack.hurtAndBreak(1, livingEntity, EquipmentSlot.OFFHAND);
 					
 				}
 				
 			}
 			
 		}
-		return super.use(level, player, usedHand);
+		
+		return stack;
+		
+		
 	}
+	
+	
 
 	
 }

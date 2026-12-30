@@ -3,6 +3,7 @@ package com.pcracidae.asunder;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
+import com.pcracidae.asunder.registries.ModDataComponents;
 import com.pcracidae.asunder.registries.ModItems;
 
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -45,6 +46,7 @@ public class Asunder
         modEventBus.addListener(this::commonSetup);
 
         ModItems.register(modEventBus);
+        ModDataComponents.register(modEventBus);
 
         NeoForge.EVENT_BUS.register(this);
 
