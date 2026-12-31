@@ -1,6 +1,7 @@
 package com.pcracidae.asunder.common.item.weapon;
 
 import com.pcracidae.asunder.Asunder;
+import com.pcracidae.asunder.common.registry.items.ModDataComponents;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
@@ -49,8 +50,6 @@ public interface Sharpenable
 			// Send "Ground to Dust!" advancement
 		}
 		
-		// player.sendSystemMessage(Component.literal(Integer.toString(stack.getMaxDamage() - SHARPEN_COST)));
-		
 		int prevStackMaxDamage = stack.getMaxDamage();
 		int prevStackDamage = stack.getDamageValue();
 		
@@ -63,6 +62,10 @@ public interface Sharpenable
 			
 			stack.setDamageValue(stack.getMaxDamage() - (prevStackMaxDamage - prevStackDamage));
 		}
+		
+		stack.set(ModDataComponents.SHARPNESS.get(), getSharpnessData().getTotal());
 
 	}
+	
+	abstract SharpnessData getSharpnessData();
 }

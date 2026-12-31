@@ -14,12 +14,12 @@ public class ModDataComponents
 {
 	public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(Registries.DATA_COMPONENT_TYPE, Asunder.MODID);
 	
-	/*
+	
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> SHARPNESS =
-            COMPONENTS.registerComponentType("sharpening_penalty", builder -> builder
+            COMPONENTS.registerComponentType("sharpness", builder -> builder
                     .persistent(ExtraCodecs.NON_NEGATIVE_INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT));
-	*/
+	
 	
 	public static void register(IEventBus eventBus)
 	{

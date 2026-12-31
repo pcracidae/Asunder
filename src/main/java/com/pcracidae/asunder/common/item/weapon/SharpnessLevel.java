@@ -10,11 +10,16 @@ public enum SharpnessLevel
 	SHARP_2	(1.50F),
 	SHARP_3	(1.75F);
 	
-	public final float weaponDamageMultiplier;
+	private final float weaponDamageMultiplier;
 	
 	SharpnessLevel(float damageMult)
 	{
 		this.weaponDamageMultiplier = damageMult;
+	}
+
+	public float getMultiplier() 
+	{
+		return weaponDamageMultiplier;
 	}
 	
 	

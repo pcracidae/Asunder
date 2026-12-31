@@ -1,9 +1,6 @@
 package com.pcracidae.asunder.common.item.weapon;
 
-import java.util.Collections;
-import java.util.EnumMap;
 import java.util.List;
-import java.util.Map;
 
 public final class SharpnessData
 {
@@ -29,7 +26,7 @@ public final class SharpnessData
 		
 		for (SharpnessPhase phase : SHARPNESS_LIST)
 		{
-			result += phase.hits();
+			result += phase.hitsPerLevel();
 		}
 		
 		TOTAL = result;
@@ -49,7 +46,7 @@ public final class SharpnessData
 		{
 			
 			SharpnessLevel entryLevel = entry.appliedSharpness();
-			int entryHits = entry.hits();
+			int entryHits = entry.hitsPerLevel();
 			
 			currSharpness += entryHits;
 			
