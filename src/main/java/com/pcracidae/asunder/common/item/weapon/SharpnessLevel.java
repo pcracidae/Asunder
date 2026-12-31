@@ -1,17 +1,21 @@
 package com.pcracidae.asunder.common.item.weapon;
 
-public enum SharpnessLevel 
+public enum SharpnessLevel
 {
-	DULL(0.5F),
-	BLUNT(0.75F),
-	NORMAL(1.0F),
-	SHARP(1.25F),
-	VERY_SHARP(1.5F);
+	NO_EDGE	(0.10F),	// Like, completely shaved down.
+	DULL	(0.50F),
+	BLUNT	(0.75F),
+	NORMAL	(1.00F),
+	SHARP_1	(1.25F),
+	SHARP_2	(1.50F),
+	SHARP_3	(1.75F);
 	
-	public final float damageMult;
+	public final float weaponDamageMultiplier;
 	
 	SharpnessLevel(float damageMult)
 	{
-		this.damageMult = damageMult;
+		this.weaponDamageMultiplier = damageMult;
 	}
+	
+	
 }
